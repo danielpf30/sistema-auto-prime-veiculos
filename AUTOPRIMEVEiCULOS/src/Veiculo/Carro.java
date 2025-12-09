@@ -50,4 +50,15 @@ public class Carro {
     public void setDisponivel(boolean disponivel) {
         this.disponivel = disponivel;
     }
+
+    @Override
+    public String toString() {
+        return "Carro{" +
+                "id='" + id + '\'' +
+                ", marca='" + marca + '\'' +
+                ", modelo='" + modelo + '\'' +
+                ", placa='" + placa + '\'' +
+                ", disponivel=" + disponivel +
+                '}';
+    }
 }

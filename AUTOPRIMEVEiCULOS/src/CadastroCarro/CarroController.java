@@ -52,10 +52,10 @@ public class CarroController {
         }
     }
     public void salvarCarroEmarquivo(){
-        CarroDatabase.salvarCarro(carros);
+        CarroDatabase.salvarCarros(carros);
     }
     public void carregarCarrosDoArquivo(){
-        this.carros=CarroDatabase.carregarCarro();
+        this.carros=CarroDatabase.carregarCarros();
     }
 
 }

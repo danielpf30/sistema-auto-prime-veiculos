@@ -2,13 +2,27 @@ package Veiculo;
 
 public class Carro {
     private String id;
+    private String ano;
     private String marca;
     private String modelo;
     private String placa;
     private boolean disponivel;
 
-    public Carro() {
+    public Carro(String id, String marca, String modelo,String ano ,String placa, boolean disponivel) {
+        this.id = id;
+        this.marca = marca;
+        this.modelo = modelo;
+        this.ano=ano;
+        this.placa = placa;
+        this.disponivel = disponivel;
+    }
 
+    public String getAno() {
+        return ano;
+    }
+
+    public void setAno(String ano) {
+        this.ano = ano;
     }
 
     public String getId() {
@@ -61,4 +75,6 @@ public class Carro {
                 ", disponivel=" + disponivel +
                 '}';
     }
+
+
 }

@@ -1,6 +1,6 @@
-package Veiculo;
+package model;
 
-public class Carro {
+public class Veiculo {
     private String id;
     private String ano;
     private String marca;
@@ -8,7 +8,7 @@ public class Carro {
     private String placa;
     private boolean disponivel;
 
-    public Carro(String id, String marca, String modelo,String ano ,String placa, boolean disponivel) {
+    public Veiculo(String id, String marca, String modelo, String ano , String placa, boolean disponivel) {
         this.id = id;
         this.marca = marca;
         this.modelo = modelo;

@@ -1,20 +1,20 @@
-package CadastroCarro;
+package dao;
 
 import java.io.*;
-import Veiculo.Carro;
+import model.Veiculo;
 import java.util.ArrayList;
 
-public class CarroDatabase {
+public class VeiculoDAO {
 
-    public static void salvarCarros(ArrayList<Carro> carros) {
+    public static void salvarCarros(ArrayList<Veiculo> veiculos) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("carros.txt"))) {
-            for (Carro carro : carros) {
-                writer.write(carro.getId() + "," +
-                        carro.getMarca() + "," +
-                        carro.getModelo() + "," +
-                        carro.getPlaca() + "," +
-                        carro.getAno() + "," +
-                        carro.isDisponivel());
+            for (Veiculo veiculo : veiculos) {
+                writer.write(veiculo.getId() + "," +
+                        veiculo.getMarca() + "," +
+                        veiculo.getModelo() + "," +
+                        veiculo.getPlaca() + "," +
+                        veiculo.getAno() + "," +
+                        veiculo.isDisponivel());
                 writer.newLine(); // separa cada carro em uma linha
             }
             System.out.println("Carros salvos com sucesso!");
@@ -23,13 +23,13 @@ public class CarroDatabase {
         }
     }
 
-    public static ArrayList<Carro> carregarCarros() {
-        ArrayList<Carro> carros = new ArrayList<>();
+    public static ArrayList<Veiculo> carregarCarros() {
+        ArrayList<Veiculo> veiculos = new ArrayList<>();
 
         File arquivo = new File("carros.txt");
         if (!arquivo.exists()) {
             System.out.println("Arquivo 'carros.txt' não encontrado.");
-            return carros;
+            return veiculos;
         }
 
         try (BufferedReader reader = new BufferedReader(new FileReader("carros.txt"))) {
@@ -48,7 +48,7 @@ public class CarroDatabase {
                     String ano = data[4];
                     boolean disponivel = Boolean.parseBoolean(data[5]);
 
-                    carros.add(new Carro(id, marca, modelo, placa, ano, disponivel));
+                    veiculos.add(new Veiculo(id, marca, modelo, placa, ano, disponivel));
                 } catch (Exception e) {
                     System.out.println("Erro ao processar a linha: " + line + " --- " + e.getMessage());
                 }
@@ -58,6 +58,6 @@ public class CarroDatabase {
             System.out.println("Erro ao carregar carros: " + e.getMessage());
         }
 
-        return carros;
+        return veiculos;
     }
 }

@@ -1,6 +1,12 @@
 package model;
 
-public class Veiculo {
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.Objects;
+
+public class Veiculo implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private String id;
     private String ano;
     private String marca;
@@ -12,7 +18,7 @@ public class Veiculo {
         this.id = id;
         this.marca = marca;
         this.modelo = modelo;
-        this.ano=ano;
+        this.ano = ano;
         this.placa = placa;
         this.disponivel = disponivel;
     }
@@ -68,7 +74,6 @@ public class Veiculo {
     @Override
     public String toString() {
         return "Carro{" +
-                "id='" + id + '\'' +
                 ", marca='" + marca + '\'' +
                 ", modelo='" + modelo + '\'' +
                 ", placa='" + placa + '\'' +
@@ -76,5 +81,15 @@ public class Veiculo {
                 '}';
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Veiculo veiculo = (Veiculo) o;
+        return Objects.equals(id, veiculo.id) && Objects.equals(placa, veiculo.placa);
+    }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, placa);
+    }
 }

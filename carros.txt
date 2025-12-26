@@ -1,3 +1,0 @@
-1,Toyota,Corolla,2020,ABC-1234,true
-2,Honda,Civic,2019,XYZ-5678,false
-3,Ford,Fiesta,2018,JKL-9012,true

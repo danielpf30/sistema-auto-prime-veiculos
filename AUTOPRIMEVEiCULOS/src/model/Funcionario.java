@@ -8,17 +8,21 @@ public class Funcionario implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
     private String cpf;
-    private String nome;
     private String matricula;
+    private String nome;
     private String cargo;
+    private String telefone;
     private String email;
+    private String senha;
 
-    public Funcionario(String cpf, String nome, String matricula, String cargo, String email) {
+    public Funcionario(String cpf, String matricula, String nome, String cargo, String telefone, String email, String senha) {
         this.cpf = cpf;
-        this.nome = nome;
         this.matricula = matricula;
+        this.nome = nome;
         this.cargo = cargo;
+        this.telefone = telefone;
         this.email = email;
+        this.senha = senha;
     }
 
     public String getCpf() {
@@ -61,28 +65,44 @@ public class Funcionario implements Serializable {
         this.email = email;
     }
 
+    public String getTelefone() {
+        return telefone;
+    }
+
+    public void setTelefone(String telefone) {
+        this.telefone = telefone;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
+    }
+
     @Override
     public String toString() {
         return "Funcionario{" +
                 "cpf='" + cpf + '\'' +
-                ", nome='" + nome + '\'' +
                 ", matricula='" + matricula + '\'' +
+                ", nome='" + nome + '\'' +
                 ", cargo='" + cargo + '\'' +
+                ", telefone='" + telefone + '\'' +
                 ", email='" + email + '\'' +
+                ", senha='" + senha + '\'' +
                 '}';
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Funcionario that = (Funcionario) o;
-        return Objects.equals(matricula, that.matricula);
+        return Objects.equals(cpf, that.cpf);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(matricula);
+        return Objects.hashCode(cpf);
     }
-
 }

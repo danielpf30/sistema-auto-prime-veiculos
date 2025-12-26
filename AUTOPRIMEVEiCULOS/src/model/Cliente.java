@@ -13,9 +13,9 @@ public class Cliente implements Serializable {
     private String telefone;
     private String email;
 
-    public Cliente(String cpf, String nome, String telefone, String email) {
-        this.cpf = cpf;
+    public Cliente( String nome, String cpf, String telefone, String email) {
         this.nome = nome;
+        this.cpf = cpf;
         this.telefone = telefone;
         this.email = email;
     }

@@ -25,18 +25,15 @@ public class GenericDAO<T> {
 
     private void atualizarArquivo(Set<T> objetos)
             throws IOException {
-        try(ObjectOutputStream out = new ObjectOutputStream(
-                new FileOutputStream(file))){
+        try(ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(file))){
             out.writeObject(objetos);
         }
     }
 
     //READ
-    public Set<T> getObjetos() throws IOException,
-            ClassNotFoundException {
+    public Set<T> getObjetos() throws IOException, ClassNotFoundException {
         if(file.length()==0) return new HashSet<>();
-        try(ObjectInputStream in = new ObjectInputStream(
-                new FileInputStream(file))){
+        try(ObjectInputStream in = new ObjectInputStream(new FileInputStream(file))){
             return (Set<T>) in.readObject();
         }
     }

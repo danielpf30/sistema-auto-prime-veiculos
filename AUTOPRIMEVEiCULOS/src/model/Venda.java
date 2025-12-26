@@ -2,8 +2,9 @@ package model;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.Objects;
+import java.util.UUID;
 
 public class Venda implements Serializable {
 
@@ -12,13 +13,18 @@ public class Venda implements Serializable {
 
     private String id;
     private double valor;
-    private Date dataVenda;
+    private Veiculo veiculo;
+    private LocalDate dataVenda;
     private Funcionario funcionario;
     private Cliente cliente;
 
-    public Venda(double valor, Date dataVenda, Funcionario funcionario, Cliente cliente) {
+    public Venda(double valor,Veiculo veiculo, Funcionario funcionario, Cliente cliente) {
+        // Gera um ID unico automaticamente assim que cria a venda
+        this.id = UUID.randomUUID().toString();
         this.valor = valor;
-        this.dataVenda = dataVenda;
+        this.veiculo = veiculo;
+        // Pega a data/hora exata do momento da venda
+        this.dataVenda = LocalDate.now();
         this.funcionario = funcionario;
         this.cliente = cliente;
     }
@@ -39,11 +45,11 @@ public class Venda implements Serializable {
         this.valor = valor;
     }
 
-    public Date getDataVenda() {
+    public LocalDate getDataVenda() {
         return dataVenda;
     }
 
-    public void setDataVenda(Date dataVenda) {
+    public void setDataVenda(LocalDate dataVenda) {
         this.dataVenda = dataVenda;
     }
 
@@ -63,11 +69,17 @@ public class Venda implements Serializable {
         this.cliente = cliente;
     }
 
+    public Veiculo getVeiculo() { return veiculo; }
+
+    public void setVeiculo(Veiculo veiculo) { this.veiculo = veiculo; }
+
+
     @Override
     public String toString() {
         return "Venda{" +
                 "id='" + id + '\'' +
                 ", valor=" + valor +
+                ", veiculo=" + veiculo +
                 ", dataVenda=" + dataVenda +
                 ", funcionario=" + funcionario +
                 ", cliente=" + cliente +

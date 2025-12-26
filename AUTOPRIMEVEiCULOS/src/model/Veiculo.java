@@ -2,32 +2,38 @@ package model;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Year;
 import java.util.Objects;
+import java.util.UUID;
 
 public class Veiculo implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
     private String id;
-    private String ano;
+    private int ano;
     private String marca;
     private String modelo;
     private String placa;
     private boolean disponivel;
 
-    public Veiculo(String id, String marca, String modelo, String ano , String placa, boolean disponivel) {
-        this.id = id;
+    public Veiculo(String marca, String modelo, int ano , String placa){
         this.marca = marca;
         this.modelo = modelo;
-        this.ano = ano;
+        int anoAtual = Year.now().getValue();
+        if (ano < 1800 || ano > anoAtual + 1) {
+            // 1800 = Primeiro carro do mundo.
+            // anoAtual + 1 = Modelo do ano que vem
+            throw new IllegalArgumentException("Ano inválido para um veículo.");
+        }
         this.placa = placa;
-        this.disponivel = disponivel;
+        this.disponivel = true;
     }
 
-    public String getAno() {
+    public int getAno() {
         return ano;
     }
 
-    public void setAno(String ano) {
+    public void setAno(int ano) {
         this.ano = ano;
     }
 
@@ -73,7 +79,9 @@ public class Veiculo implements Serializable {
 
     @Override
     public String toString() {
-        return "Carro{" +
+        return "Veiculo{" +
+                "id='" + id + '\'' +
+                ", ano=" + ano +
                 ", marca='" + marca + '\'' +
                 ", modelo='" + modelo + '\'' +
                 ", placa='" + placa + '\'' +
@@ -85,11 +93,11 @@ public class Veiculo implements Serializable {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Veiculo veiculo = (Veiculo) o;
-        return Objects.equals(id, veiculo.id) && Objects.equals(placa, veiculo.placa);
+        return Objects.equals(id, veiculo.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, placa);
+        return Objects.hashCode(id);
     }
 }

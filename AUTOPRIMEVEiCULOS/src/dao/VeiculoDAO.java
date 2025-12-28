@@ -11,17 +11,6 @@ public class VeiculoDAO extends GenericDAO<Veiculo> {
         super("veiculo.bin");
     }
 
-    public Veiculo buscarPorId(Integer idVeiculo) throws IOException, ClassNotFoundException {
-        Set<Veiculo> veiculos = getObjetos();
-
-        for (Veiculo veiculo : veiculos) {
-            if (veiculo.getId().equals(idVeiculo)) {
-                return veiculo;
-            }
-        }
-        return null;
-    }
-
     public Veiculo buscarPorPlaca(String placa) throws IOException, ClassNotFoundException {
         Set<Veiculo> veiculos = getObjetos();
 
@@ -33,14 +22,12 @@ public class VeiculoDAO extends GenericDAO<Veiculo> {
         return null;
     }
 
-    public boolean deletarPorId(Integer idVeiculo) throws IOException, ClassNotFoundException {
-        Set<Veiculo> veiculos = getObjetos();
+    public boolean deletarPorPlaca(String placa) throws IOException, ClassNotFoundException {
+        Veiculo veiculoEncontrado= buscarPorPlaca(placa);
 
-        for (Veiculo veiculo : veiculos) {
-            if (veiculo.getId().equals(idVeiculo)) {
-                return deletar(veiculo);
+        if (veiculoEncontrado != null){
+                return deletar(veiculoEncontrado);
             }
-        }
         return false;
     }
 

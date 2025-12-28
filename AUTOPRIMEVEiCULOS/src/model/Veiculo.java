@@ -9,7 +9,7 @@ import java.util.UUID;
 public class Veiculo implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
-    private String id;
+
     private int ano;
     private String marca;
     private String modelo;
@@ -35,14 +35,6 @@ public class Veiculo implements Serializable {
 
     public void setAno(int ano) {
         this.ano = ano;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
     }
 
     public String getMarca() {
@@ -80,8 +72,7 @@ public class Veiculo implements Serializable {
     @Override
     public String toString() {
         return "Veiculo{" +
-                "id='" + id + '\'' +
-                ", ano=" + ano +
+                "ano=" + ano +
                 ", marca='" + marca + '\'' +
                 ", modelo='" + modelo + '\'' +
                 ", placa='" + placa + '\'' +
@@ -93,11 +84,11 @@ public class Veiculo implements Serializable {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Veiculo veiculo = (Veiculo) o;
-        return Objects.equals(id, veiculo.id);
+        return Objects.equals(placa, veiculo.placa);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(id);
+        return Objects.hashCode(placa);
     }
 }

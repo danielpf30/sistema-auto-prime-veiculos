@@ -16,7 +16,7 @@ public class Main{
             // --- 1. TESTE FUNCIONÁRIO ---
             System.out.println("\n>> [1/4] Testando FUNCIONÁRIO...");
             FuncionarioDAO funcDao = new FuncionarioDAO();
-            // Ordem: CPF, Nome, Matrícula, Cargo, Email, Telefone, Senha
+
             Funcionario f1 = new Funcionario("999.999.999-99", "Carlos Vendedor", "MAT-001", "Vendedor", "carlos@loja.com", "9999-1234", "senha123");
 
             if (funcDao.salvar(f1)) System.out.println("Sucesso: Funcionário salvo.");
@@ -25,7 +25,7 @@ public class Main{
             // --- 2. TESTE VEÍCULO ---
             System.out.println("\n>> [2/4] Testando VEÍCULO...");
             VeiculoDAO veiculoDao = new VeiculoDAO();
-            // Ordem: Marca, Modelo, Placa, Ano
+
             Veiculo v1 = new Veiculo("Honda", "Civic", 2020, "ABC-1234");
 
             if (veiculoDao.salvar(v1)) System.out.println("Sucesso: Veículo salvo.");
@@ -43,7 +43,6 @@ public class Main{
             VendaDAO vendaDao = new VendaDAO();
 
             // Criando uma venda usando os objetos criados acima
-            // Ordem: Veiculo, Funcionario, Cliente, ValorFinal
             Venda venda = new Venda(55000.00,v1,f1,c1);
 
             if (vendaDao.salvar(venda)) {

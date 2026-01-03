@@ -1,8 +1,10 @@
 package model;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 public class Cliente implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String cpf;
     private String nome;
     private String telefone;
@@ -57,5 +59,17 @@ public class Cliente implements Serializable {
                 ", telefone='" + telefone + '\'' +
                 ", email='" + email + '\'' +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Cliente cliente = (Cliente) o;
+        return Objects.equals(cpf, cliente.cpf);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(cpf);
     }
 }

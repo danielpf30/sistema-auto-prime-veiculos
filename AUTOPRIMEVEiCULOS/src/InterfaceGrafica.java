@@ -2,20 +2,19 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.IOException;
-import dao.ClienteDAO;
 import model.Cliente;
+import service.ClienteService;
 
 public class InterfaceGrafica {
 
-    private static ClienteDAO clienteDao;
+    private static ClienteService clienteService;
 
-    // Inicializa o DAO
     static {
         try {
-            clienteDao = new ClienteDAO();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+            clienteService = new ClienteService();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Erro crítico ao iniciar banco de dados: " + e.getMessage());
+            System.exit(1);
         }
     }
 
@@ -23,7 +22,7 @@ public class InterfaceGrafica {
         // Criar a janela principal
         JFrame frame = new JFrame("Sistema de Cadastro");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(500, 400);
+        frame.setSize(700, 500);
         frame.setLayout(new BorderLayout());
 
         // Painel de Menu Principal
@@ -33,12 +32,14 @@ public class InterfaceGrafica {
         JButton btnAdicionarCliente = new JButton("Adicionar Cliente");
         JButton btnRemoverCliente = new JButton("Remover Cliente");
         JButton btnBuscarCliente = new JButton("Buscar Cliente");
+        JButton btnAtualizarCliente = new JButton("Atualizar Cliente");
         JButton btnSair = new JButton("Sair");
 
         // Adicionar botões ao painel
         menuPanel.add(btnAdicionarCliente);
         menuPanel.add(btnRemoverCliente);
         menuPanel.add(btnBuscarCliente);
+        menuPanel.add(btnAtualizarCliente);
         menuPanel.add(btnSair);
 
         // Adicionar o painel ao frame
@@ -68,6 +69,13 @@ public class InterfaceGrafica {
             @Override
             public void actionPerformed(ActionEvent e) {
                 buscarCliente();
+            }
+        });
+
+        btnAtualizarCliente.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                atualizarCliente();
             }
         });
 
@@ -118,25 +126,83 @@ public class InterfaceGrafica {
 
                 Cliente cliente = new Cliente(cpf, nome, telefone, email);
 
-                try {
-                    if (clienteDao.salvar(cliente)) {
+                    try {
+                        clienteService.salvar(cliente);
                         JOptionPane.showMessageDialog(addFrame, "Cliente salvo com sucesso!");
-                    } else {
-                        JOptionPane.showMessageDialog(addFrame, "Erro ao salvar cliente!");
-                    }
-                } catch (IOException ex) {
-                    throw new RuntimeException(ex);
-                } catch (ClassNotFoundException ex) {
-                    throw new RuntimeException(ex);
-                }
+                        addFrame.dispose();
+                    } catch (Exception ex) {
+                        // Se falhar ao iniciar (banco corrompido, etc), avisa e fecha
+                        JOptionPane.showMessageDialog(null, "Erro crítico ao iniciar banco de dados: " + ex.getMessage());
 
-                // Fechar a janela de adicionar cliente
-                addFrame.dispose();
+                    }
+
             }
         });
 
         // Exibir a janela
         addFrame.setVisible(true);
+    }
+
+    // Método para Atualizar Cliente
+    private static void atualizarCliente() {
+        // 1. Pede o CPF primeiro
+        String cpf = JOptionPane.showInputDialog("Digite o CPF do cliente para editar:");
+        if (cpf == null || cpf.trim().isEmpty()) return;
+
+        try {
+            Cliente cliente = clienteService.buscarPorCpf(cpf);
+            if (cliente == null) {
+                JOptionPane.showMessageDialog(null, "Cliente não encontrado!");
+                return;
+            }
+
+            // 2. Cria a janela de edição (Preenchida com os dados do cliente)
+            JFrame editFrame = new JFrame("Editar Cliente");
+            editFrame.setSize(400, 300);
+            editFrame.setLayout(new GridLayout(5, 2));
+
+            JTextField cpfField = new JTextField(cliente.getCpf());
+            cpfField.setEditable(false); // TRAVA O CPF (Não pode mudar ID)
+
+            JTextField nomeField = new JTextField(cliente.getNome());
+            JTextField telefoneField = new JTextField(cliente.getTelefone());
+            JTextField emailField = new JTextField(cliente.getEmail());
+            JButton updateButton = new JButton("Atualizar Dados");
+
+            editFrame.add(new JLabel("CPF (Bloqueado):"));
+            editFrame.add(cpfField);
+            editFrame.add(new JLabel("Nome:"));
+            editFrame.add(nomeField);
+            editFrame.add(new JLabel("Telefone:"));
+            editFrame.add(telefoneField);
+            editFrame.add(new JLabel("Email:"));
+            editFrame.add(emailField);
+            editFrame.add(updateButton);
+
+            // 3. Ação do botão Atualizar
+            updateButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    // Atualiza o objeto com o que o usuário digitou
+                    cliente.setNome(nomeField.getText());
+                    cliente.setTelefone(telefoneField.getText());
+                    cliente.setEmail(emailField.getText());
+
+                    try {
+                        clienteService.atualizar(cliente);
+                        JOptionPane.showMessageDialog(editFrame, "Cliente atualizado com sucesso!");
+                        editFrame.dispose();
+                    } catch (Exception ex) {
+                        JOptionPane.showMessageDialog(editFrame, ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+                    }
+                }
+            });
+
+            editFrame.setVisible(true);
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(null, "Erro ao buscar: " + ex.getMessage());
+        }
     }
 
     // Método para Remover Cliente
@@ -161,21 +227,15 @@ public class InterfaceGrafica {
             public void actionPerformed(ActionEvent e) {
                 String cpf = cpfField.getText();
                 try {
-                    if (clienteDao.deletarPorCpf(cpf)) {
-                        JOptionPane.showMessageDialog(removeFrame, "Cliente removido com sucesso!");
-                    } else {
-                        JOptionPane.showMessageDialog(removeFrame, "Cliente não encontrado!");
-                    }
-                } catch (IOException ex) {
-                    throw new RuntimeException(ex);
-                } catch (ClassNotFoundException ex) {
-                    throw new RuntimeException(ex);
+                    clienteService.deletar(cpf);
+                    JOptionPane.showMessageDialog(removeFrame, "Cliente removido com sucesso!");
+                    removeFrame.dispose();
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(removeFrame, ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
                 }
-                removeFrame.dispose();
             }
         });
 
-        // Exibir a janela
         removeFrame.setVisible(true);
     }
 
@@ -202,21 +262,18 @@ public class InterfaceGrafica {
                 String cpf = cpfField.getText();
                 Cliente cliente = null;
                 try {
-                    cliente = clienteDao.buscarPorCpf(cpf);
-                } catch (IOException ex) {
-                    throw new RuntimeException(ex);
-                } catch (ClassNotFoundException ex) {
-                    throw new RuntimeException(ex);
+                     cliente = clienteService.buscarPorCpf(cpf);
+
+                    if (cliente != null) {
+                        JOptionPane.showMessageDialog(searchFrame, "Encontrado:\n" + cliente);
+                    } else {
+                        JOptionPane.showMessageDialog(searchFrame, "Cliente não encontrado.");
+                    }
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(searchFrame, ex.getMessage());
                 }
-                if (cliente != null) {
-                    JOptionPane.showMessageDialog(searchFrame, "Cliente encontrado: " + cliente);
-                } else {
-                    JOptionPane.showMessageDialog(searchFrame, "Cliente não encontrado!");
-                }
-                searchFrame.dispose();
             }
         });
-
         // Exibir a janela
         searchFrame.setVisible(true);
     }

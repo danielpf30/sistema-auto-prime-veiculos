@@ -1,16 +1,16 @@
 package view;
 
-import dao.ClienteDAO;
 import model.Cliente;
+import service.ClienteService;
 
-import java.io.IOException;
+
 import java.util.Scanner;
 
 public class MenuCliente {
 
 
     // Função de Adicionar Cliente
-    public static void adicionarCliente(Scanner scanner, ClienteDAO clienteDao) throws IOException, ClassNotFoundException {
+    public static void adicionarCliente(Scanner scanner, ClienteService service){
         System.out.print("Digite o CPF do cliente: ");
         String cpfCliente = scanner.nextLine();
 
@@ -25,34 +25,73 @@ public class MenuCliente {
 
         Cliente c1 = new Cliente(cpfCliente, nomeCliente, telefoneCliente, emailCliente);
 
-        if (clienteDao.salvar(c1)) {
-            System.out.println("Sucesso: Cliente salvo.");
-        } else {
-            System.out.println("Aviso: Cliente já existia.");
+        try {
+            // Tenta salvar via Service
+            service.salvar(c1);
+            System.out.println(" Sucesso: Cliente salvo!");
+        } catch (Exception e) {
+            // Se o Service reclamar (CPF vazio, duplicado, etc), imprime o motivo exato aqui
+            System.out.println(" Erro: " + e.getMessage());
         }
     }
 
     // Função de Remover Cliente
-    public static void removerCliente(Scanner scanner, ClienteDAO clienteDao) throws IOException, ClassNotFoundException {
+    public static void removerCliente(Scanner scanner,ClienteService service){
         System.out.print("Digite o CPF do cliente a ser removido: ");
         String cpfCliente = scanner.nextLine();
 
-        Cliente c1 = clienteDao.buscarPorCpf(cpfCliente); // Método de busca por CPF
+        try {
+           service.deletar(cpfCliente);
+            System.out.println(" Sucesso: Cliente removido.");
+        } catch (Exception e) {
+            System.out.println(" Erro ao remover: " + e.getMessage());
+        }
+    }
 
-        if (c1 != null) {
-            if (clienteDao.deletar(c1)) {
-                System.out.println("Sucesso: Cliente removido.");
-            } else {
-                System.out.println("Erro ao remover cliente.");
+    // Função de Atualizar Cliente
+    public static void atualizarCliente(Scanner scanner, ClienteService service) {
+        System.out.println("\n--- Atualizar Cliente ---");
+        System.out.print("Digite o CPF do cliente que deseja alterar: ");
+        String cpf = scanner.nextLine();
+
+        try {
+            // Passo 1: Busca o cliente original
+            Cliente clienteExistente = service.buscarPorCpf(cpf);
+            if (clienteExistente == null) {
+                System.out.println(" Cliente não encontrado.");
+                return;
             }
-        } else {
-            System.out.println("Cliente não encontrado.");
+
+            // Passo 2: Mostra os dados e pede novos (lógica de "Enter para manter")
+            System.out.println("Dados atuais encontrado. Pressione ENTER para manter o valor atual.");
+
+            System.out.println("Nome atual: " + clienteExistente.getNome());
+            System.out.print("Novo Nome: ");
+            String novoNome = scanner.nextLine();
+            if (!novoNome.isEmpty()) clienteExistente.setNome(novoNome);
+
+            System.out.println("Telefone atual: " + clienteExistente.getTelefone());
+            System.out.print("Novo Telefone: ");
+            String novoTelefone = scanner.nextLine();
+            if (!novoTelefone.isEmpty()) clienteExistente.setTelefone(novoTelefone);
+
+            System.out.println("Email atual: " + clienteExistente.getEmail());
+            System.out.print("Novo Email: ");
+            String novoEmail = scanner.nextLine();
+            if (!novoEmail.isEmpty()) clienteExistente.setEmail(novoEmail);
+
+            // Passo 3: Manda atualizar
+            service.atualizar(clienteExistente);
+            System.out.println(" Cliente atualizado com sucesso!");
+
+        } catch (Exception e) {
+            System.out.println(" Erro ao atualizar: " + e.getMessage());
         }
     }
 
     // Menu de Cliente
-    public static void menuCliente(Scanner scanner) throws IOException, ClassNotFoundException {
-        ClienteDAO clienteDao = new ClienteDAO();
+    public static void menuCliente(Scanner scanner){
+        ClienteService service = new ClienteService();
         boolean sairCliente = false;
 
         while (!sairCliente) {
@@ -61,20 +100,25 @@ public class MenuCliente {
             System.out.println("2 - Remover um Cliente");
             System.out.println("3 - Voltar ao Menu Principal");
             System.out.print("Escolha uma opção: ");
-            int opcao = Integer.parseInt(scanner.nextLine());
 
-            switch (opcao) {
-                case 1:
-                    adicionarCliente(scanner, clienteDao);
-                    break;
-                case 2:
-                    removerCliente(scanner, clienteDao);
-                    break;
-                case 3:
-                    sairCliente = true;
-                    break;
-                default:
-                    System.out.println("Opção inválida, tente novamente.");
+            try {
+                int opcao = Integer.parseInt(scanner.nextLine());
+
+                switch (opcao) {
+                    case 1:
+                        adicionarCliente(scanner, service);
+                        break;
+                    case 2:
+                        removerCliente(scanner, service);
+                        break;
+                    case 3:
+                        sairCliente = true;
+                        break;
+                    default:
+                        System.out.println("Opção inválida, tente novamente.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Por favor, digite um número válido.");
             }
         }
     }

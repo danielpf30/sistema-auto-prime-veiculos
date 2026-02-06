@@ -1,25 +1,23 @@
 package model;
 
-import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 
 public class Cliente implements Serializable {
-
-    @Serial
     private static final long serialVersionUID = 1L;
     private String cpf;
     private String nome;
     private String telefone;
     private String email;
 
-    public Cliente( String nome, String cpf, String telefone, String email) {
-        this.nome = nome;
+    public Cliente(String cpf, String nome, String telefone, String email) {
         this.cpf = cpf;
+        this.nome = nome;
         this.telefone = telefone;
         this.email = email;
     }
 
+    // Getters e setters
     public String getCpf() {
         return cpf;
     }
@@ -52,6 +50,7 @@ public class Cliente implements Serializable {
         this.email = email;
     }
 
+    // Método para exibir as informações do cliente
     @Override
     public String toString() {
         return "Cliente{" +
@@ -64,7 +63,6 @@ public class Cliente implements Serializable {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Cliente cliente = (Cliente) o;
         return Objects.equals(cpf, cliente.cpf);
@@ -72,7 +70,6 @@ public class Cliente implements Serializable {
 
     @Override
     public int hashCode() {
-        return Objects.hash(cpf);
+        return Objects.hashCode(cpf);
     }
-
 }

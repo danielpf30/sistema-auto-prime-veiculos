@@ -59,4 +59,3 @@ public class VeiculoController {
         this.veiculos = VeiculoDAO.carregarCarros();
     }
 
-}

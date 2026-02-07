@@ -4,7 +4,6 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.time.Year;
 import java.util.Objects;
-import java.util.UUID;
 
 public class Veiculo implements Serializable {
     @Serial
@@ -13,19 +12,16 @@ public class Veiculo implements Serializable {
     private int ano;
     private String marca;
     private String modelo;
+    private double preco;
     private String placa;
     private boolean disponivel;
 
-    public Veiculo(String marca, String modelo, int ano , String placa){
-        this.marca = marca;
-        this.modelo = modelo;
-        int anoAtual = Year.now().getValue();
-        if (ano < 1800 || ano > anoAtual + 1) {
-            // 1800 = Primeiro carro do mundo.
-            // anoAtual + 1 = Modelo do ano que vem
-            throw new IllegalArgumentException("Ano inválido para um veículo.");
-        }
-        this.placa = placa;
+    public Veiculo(String marca, String modelo,double preco, int ano , String placa){
+        setPlaca(placa);
+        setMarca(marca);
+        setModelo(modelo);
+        setAno(ano);
+        setPreco(preco);
         this.disponivel = true;
     }
 
@@ -34,6 +30,10 @@ public class Veiculo implements Serializable {
     }
 
     public void setAno(int ano) {
+        int anoAtual = Year.now().getValue();
+        if (ano < 1886 || ano > anoAtual + 1) {
+            throw new IllegalArgumentException("Erro: Ano inválido (" + ano + ").");
+        }
         this.ano = ano;
     }
 
@@ -42,6 +42,9 @@ public class Veiculo implements Serializable {
     }
 
     public void setMarca(String marca) {
+        if (marca == null || marca.trim().isEmpty()) {
+            throw new IllegalArgumentException("Erro: A marca é obrigatória.");
+        }
         this.marca = marca;
     }
 
@@ -50,15 +53,29 @@ public class Veiculo implements Serializable {
     }
 
     public void setModelo(String modelo) {
+        if (modelo == null || modelo.trim().isEmpty()) {
+            throw new IllegalArgumentException("Erro: O modelo é obrigatório.");
+        }
         this.modelo = modelo;
     }
-
+    public double getPreco() {
+        return preco;
+    }
+    public void setPreco(double preco) {
+        if (preco <= 0) {
+            throw new IllegalArgumentException("Erro: O preço do veículo deve ser positivo.");
+        }
+        this.preco = preco;
+    }
     public String getPlaca() {
         return placa;
     }
 
     public void setPlaca(String placa) {
-        this.placa = placa;
+        if (placa == null || placa.trim().isEmpty()) {
+            throw new IllegalArgumentException("Erro: A placa é obrigatória.");
+        }
+        this.placa = placa.toUpperCase();
     }
 
     public boolean isDisponivel() {
@@ -71,17 +88,12 @@ public class Veiculo implements Serializable {
 
     @Override
     public String toString() {
-        return "Veiculo{" +
-                "ano=" + ano +
-                ", marca='" + marca + '\'' +
-                ", modelo='" + modelo + '\'' +
-                ", placa='" + placa + '\'' +
-                ", disponivel=" + disponivel +
-                '}';
+        return modelo + " - " + placa + " (R$ " + preco + ")";
     }
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Veiculo veiculo = (Veiculo) o;
         return Objects.equals(placa, veiculo.placa);

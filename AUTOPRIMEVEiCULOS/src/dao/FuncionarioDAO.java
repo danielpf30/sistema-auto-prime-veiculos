@@ -4,6 +4,7 @@ import model.Funcionario;
 
 import java.io.IOException;
 import java.util.Set;
+import java.util.UUID;
 
 public class FuncionarioDAO extends GenericDAO<Funcionario> {
 
@@ -23,7 +24,7 @@ public class FuncionarioDAO extends GenericDAO<Funcionario> {
         return null;
     }
 
-    public Funcionario buscarPorMatricula(String matricula) throws IOException, ClassNotFoundException {
+    public Funcionario buscarPorMatricula(UUID matricula) throws IOException, ClassNotFoundException {
         Set<Funcionario> funcionarios = getObjetos();
 
         for (Funcionario funcionario : funcionarios){

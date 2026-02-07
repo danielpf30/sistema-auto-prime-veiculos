@@ -2,7 +2,6 @@ package view;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import javax.swing.border.LineBorder;
 import java.awt.*;
 
 public class InterfaceGrafica extends JFrame {
@@ -20,8 +19,8 @@ public class InterfaceGrafica extends JFrame {
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
                 Graphics2D g2d = (Graphics2D) g;
-                Color color1 = new Color(240, 245, 250); // Azul muito claro
-                Color color2 = new Color(255, 255, 255); // Branco
+                Color color1 = new Color(240, 245, 250);
+                Color color2 = new Color(255, 255, 255);
                 GradientPaint gp = new GradientPaint(0, 0, color1, 0, getHeight(), color2);
                 g2d.setPaint(gp);
                 g2d.fillRect(0, 0, getWidth(), getHeight());
@@ -37,10 +36,9 @@ public class InterfaceGrafica extends JFrame {
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(new Color(255, 255, 255, 230)); // Branco semi-transparente
+                g2.setColor(new Color(255, 255, 255, 230));
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
 
-                // Sombra suave
                 g2.setColor(new Color(0, 0, 0, 20));
                 g2.drawRoundRect(0, 0, getWidth()-1, getHeight()-1, 20, 20);
                 g2.dispose();
@@ -51,14 +49,14 @@ public class InterfaceGrafica extends JFrame {
         panelCentral.setBorder(new EmptyBorder(40, 50, 40, 50));
         panelCentral.setOpaque(false);
 
-        // Logo/Ícone (opcional)
+        // Logo/Ícone
         JLabel iconLabel = new JLabel("🏢", SwingConstants.CENTER);
         iconLabel.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 60));
         iconLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         panelCentral.add(iconLabel);
         panelCentral.add(Box.createRigidArea(new Dimension(0, 10)));
 
-        // Título principal com gradiente
+        // Título principal
         JLabel titulo = new JLabel("AUTO PRIME LTDA") {
             @Override
             protected void paintComponent(Graphics g) {
@@ -88,7 +86,7 @@ public class InterfaceGrafica extends JFrame {
         panelCentral.add(subtitulo);
         panelCentral.add(Box.createRigidArea(new Dimension(0, 40)));
 
-        // Painel de botões com fundo destacado
+        // Painel de botões
         JPanel panelBotoes = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -103,7 +101,7 @@ public class InterfaceGrafica extends JFrame {
         panelBotoes.setLayout(new BoxLayout(panelBotoes, BoxLayout.Y_AXIS));
         panelBotoes.setBorder(new EmptyBorder(30, 40, 30, 40));
         panelBotoes.setOpaque(false);
-        panelBotoes.setMaximumSize(new Dimension(350, 400));
+        panelBotoes.setMaximumSize(new Dimension(350, 450));
 
         // Título da seção de botões
         JLabel tituloBotoes = new JLabel("Módulos do Sistema");
@@ -115,12 +113,15 @@ public class InterfaceGrafica extends JFrame {
 
         // Botões estilizados
         JButton btnClientes = criarBotaoModerno("👥 Gerenciar Clientes", new Color(59, 130, 246));
+        JButton btnFuncionarios = criarBotaoModerno("👨‍💼 Gerenciar Funcionários", new Color(139, 92, 246));
         JButton btnVeiculos = criarBotaoModerno("🚗 Gerenciar Veículos", new Color(16, 185, 129));
         JButton btnVendas = criarBotaoModerno("💰 Vendas", new Color(245, 158, 11));
         JButton btnSair = criarBotaoModerno("🚪 Sair do Sistema", new Color(239, 68, 68));
 
         // Espaçamento e adição dos botões
         panelBotoes.add(btnClientes);
+        panelBotoes.add(Box.createRigidArea(new Dimension(0, 15)));
+        panelBotoes.add(btnFuncionarios);
         panelBotoes.add(Box.createRigidArea(new Dimension(0, 15)));
         panelBotoes.add(btnVeiculos);
         panelBotoes.add(Box.createRigidArea(new Dimension(0, 15)));
@@ -131,7 +132,7 @@ public class InterfaceGrafica extends JFrame {
         panelCentral.add(panelBotoes);
         panelCentral.add(Box.createRigidArea(new Dimension(0, 30)));
 
-        // Informação de status
+        // --- SISTEMA ONLINE ADICIONADO AQUI ---
         JPanel statusPanel = new JPanel();
         statusPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 0));
         statusPanel.setOpaque(false);
@@ -148,11 +149,17 @@ public class InterfaceGrafica extends JFrame {
         statusPanel.add(statusDot);
         statusPanel.add(statusText);
         panelCentral.add(statusPanel);
+        // --- FIM SISTEMA ONLINE ---
 
         // --- AQUI ACONTECE A NAVEGAÇÃO (View chama View) ---
         // Lógica mantida intacta
         btnClientes.addActionListener(e -> {
             MenuCliente tela = new MenuCliente();
+            tela.setVisible(true);
+        });
+
+        btnFuncionarios.addActionListener(e -> {
+            MenuFuncionario tela = new MenuFuncionario();
             tela.setVisible(true);
         });
 
@@ -179,7 +186,7 @@ public class InterfaceGrafica extends JFrame {
         footerPanel.setOpaque(false);
         footerPanel.setBorder(new EmptyBorder(10, 0, 10, 0));
 
-        JLabel rodape1 = new JLabel("© 2024 Auto Prime LTDA - Todos os direitos reservados");
+        JLabel rodape1 = new JLabel("© 2026 Auto Prime LTDA - Todos os direitos reservados");
         rodape1.setFont(new Font("Segoe UI", Font.PLAIN, 11));
         rodape1.setForeground(new Color(156, 163, 175));
         rodape1.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -238,7 +245,7 @@ public class InterfaceGrafica extends JFrame {
         botao.setAlignmentX(Component.CENTER_ALIGNMENT);
         botao.setMaximumSize(new Dimension(280, 50));
 
-        // Efeitos de hover (opcional, já implementado no paintComponent)
+        // Efeitos de hover
         botao.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 botao.repaint();

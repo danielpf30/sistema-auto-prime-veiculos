@@ -20,7 +20,7 @@ public class InterfaceGrafica extends JFrame {
         // Painel central que conterá todos os elementos
         JPanel panelCentral = new JPanel();
         panelCentral.setLayout(new BoxLayout(panelCentral, BoxLayout.Y_AXIS));
-        panelCentral.setBorder(new EmptyBorder(20, 40, 20, 40));
+        panelCentral.setBorder(new EmptyBorder(20, 30, 20, 30));
 
         // Título AUTO PRIME LTDA
         JLabel titulo = new JLabel("AUTO PRIME LTDA", SwingConstants.CENTER);

@@ -1,46 +1,45 @@
 package controller;
 
-import model.Funcionario;
-import service.FuncionarioService;
+import model.Veiculo;
+import service.VeiculoService;
 import java.util.Set;
 
-public class FuncionarioController {
+public class VeiculoController {
 
-    private FuncionarioService service;
+    private VeiculoService service;
 
-    public FuncionarioController() {
-        this.service = new FuncionarioService();
+    public VeiculoController() {
+        this.service = new VeiculoService();
     }
 
-    // Método que a Tela chama quando clica em "Salvar"
-    public void cadastrar(String cpf, String nome, String cargo, String telefone, String email, String senha) throws Exception {
-        service.cadastrar(cpf, nome, cargo, telefone, email, senha);
+    // Chamado pela View ao clicar no botão de Salvar/Cadastrar
+    public void cadastrar(String placa, String modelo, String marca, String categoria, int ano) throws Exception {
+        // O Controller apenas repassa para o Service, que contém a lógica de preços
+        service.cadastrar(placa, modelo, marca, categoria, ano);
     }
 
-    // Método que a Tela chama quando clica em "Atualizar"
-    public void atualizar(Funcionario funcionario) throws Exception {
-        service.atualizar(funcionario);
+    // Chamado pela View ao clicar no botão de Atualizar/Editar
+    public void atualizar(Veiculo veiculo) throws Exception {
+        service.atualizar(veiculo);
     }
 
-    public void deletar(String cpf) throws Exception {
-        service.deletar(cpf);
+    // Chamado para excluir um veículo, geralmente passando a Placa (que é o ID)
+    public void deletar(String placa) throws Exception {
+        service.deletar(placa);
     }
 
-    public Funcionario buscarPorCpf(String cpf) throws Exception {
-        return service.buscarPorCpf(cpf);
+    // Busca um veículo específico para carregar nos campos da tela
+    public Veiculo buscarPorPlaca(String placa) throws Exception {
+        return service.buscarPorPlaca(placa);
     }
 
-    public Set<Funcionario> listarTodos() throws Exception {
+    // Retorna todos os veículos para preencher uma JTable, por exemplo
+    public Set<Veiculo> listarTodos() throws Exception {
         return service.listarTodos();
     }
 
-    // A View vai chamar isso para preencher o JComboBox (Menu de Opções)
-    public String[] getListaCargos() {
-        return service.getListaCargos();
-    }
-
-    // Método para a Tela de Login
-    public Funcionario autenticar(String email, String senha) throws Exception {
-        return service.autenticar(email, senha);
+    // A View chama isso para preencher o JComboBox de Categorias (SUV, Sedan, etc)
+    public String[] getListaCategorias() {
+        return service.getListaCategorias();
     }
 }

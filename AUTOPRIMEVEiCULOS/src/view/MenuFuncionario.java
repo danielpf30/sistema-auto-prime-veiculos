@@ -367,7 +367,7 @@ public class MenuFuncionario extends JFrame {
             JTextField txtEmail = new JTextField(f.getEmail());
             JPasswordField txtSenha = new JPasswordField(f.getSenha());
 
-            // Configurar campos para serem MENORES
+
             Dimension tamanhoCampo = new Dimension(180, 25);
             txtCpfFixo.setPreferredSize(tamanhoCampo);
             txtNome.setPreferredSize(tamanhoCampo);
@@ -433,7 +433,6 @@ public class MenuFuncionario extends JFrame {
 
             editFrame.add(panelPrincipal, BorderLayout.CENTER);
 
-            // --- AÇÕES (LÓGICA MANTIDA INTACTA) ---
             btnAtualizar.addActionListener(e -> {
                 try {
                     f.setNome(txtNome.getText());

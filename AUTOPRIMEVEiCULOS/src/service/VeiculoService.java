@@ -2,58 +2,49 @@ package service;
 
 import dao.VeiculoDAO;
 import model.Veiculo;
-
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Set;
+import java.util.HashSet;
 
 public class VeiculoService {
 
     private VeiculoDAO dao;
-    private static final Map<String, Double> TABELA_CATEGORIAS = new HashMap<>();
 
     public VeiculoService() {
         try {
             this.dao = new VeiculoDAO();
-            inicializarCategorias();
         } catch (Exception e) {
             throw new RuntimeException("Erro ao conectar com o banco de veículos.");
         }
     }
 
-    private void inicializarCategorias() {
-        TABELA_CATEGORIAS.put("ECONOMICO", 100.00);
-        TABELA_CATEGORIAS.put("SEDAN", 150.00);
-        TABELA_CATEGORIAS.put("SUV", 250.00);
-        TABELA_CATEGORIAS.put("PICKUP", 300.00);
-        TABELA_CATEGORIAS.put("MOTO", 70.00);
-    }
+    // --- CADASTRO (C) ---
+    public void cadastrar(String placa, String modelo, String marca, int ano, double preco, String cor) throws Exception {
 
-    public String[] getListaCategorias() {
-        return TABELA_CATEGORIAS.keySet().toArray(new String[0]);
-    }
-
-    public void cadastrar(String placa, String modelo, String marca, String categoria, int ano) throws Exception {
-
-        if (categoria == null || !TABELA_CATEGORIAS.containsKey(categoria.toUpperCase())) {
-            throw new Exception("Categoria inválida!");
+        // 1. Validações de Negócio
+        if (preco <= 0) {
+            throw new Exception("Erro: O preço do veículo deve ser maior que zero.");
         }
 
-        double precoCalculado = TABELA_CATEGORIAS.get(categoria.toUpperCase());
+        if (ano < 1900 || ano > 2027) {
+            throw new Exception("Erro: Ano do veículo inválido.");
+        }
 
-        // ORDEM EXATA EXIGIDA PELO SEU CONSTRUTOR (image_88a842.png):
-        // 1. marca (String), 2. modelo (String), 3. preco (double), 4. ano (int), 5. placa (String)
+        // 2. Criação do Objeto
+        boolean disponivel = true;
         Veiculo novoVeiculo = new Veiculo(
+                placa,
                 marca,
                 modelo,
-                precoCalculado,
                 ano,
-                placa.toUpperCase()
+                preco,
+                cor,
+                disponivel
         );
 
-        // Como o construtor só aceita 5, definimos o 6º atributo (boolean) via setter
+        // Garante que nasce disponível
         novoVeiculo.setDisponivel(true);
 
+        // 3. Verifica Duplicidade
         if (dao.buscarPorPlaca(novoVeiculo.getPlaca()) != null) {
             throw new Exception("Erro: Já existe um veículo com esta placa.");
         }
@@ -61,14 +52,33 @@ public class VeiculoService {
         dao.salvar(novoVeiculo);
     }
 
+    // --- LEITURA (R) ---
+
     public Set<Veiculo> listarTodos() throws Exception {
         return dao.getObjetos();
     }
 
-    public Veiculo buscarPorPlaca(String placa) throws Exception {
-        return dao.buscarPorPlaca(placa);
+    // Filtra apenas carros disponíveis para a Venda
+    public Set<Veiculo> listarDisponiveis() throws Exception {
+        Set<Veiculo> todos = dao.getObjetos();
+        Set<Veiculo> disponiveis = new HashSet<>();
+
+        if (todos != null) {
+            for (Veiculo v : todos) {
+                if (v.isDisponivel()) {
+                    disponiveis.add(v);
+                }
+            }
+        }
+        return disponiveis;
     }
 
+    public Veiculo buscarPorPlaca(String placa) throws Exception {
+        if (placa == null || placa.isEmpty()) return null;
+        return dao.buscarPorPlaca(placa.toUpperCase());
+    }
+
+    // --- ATUALIZAÇÃO (U) ---
     public void atualizar(Veiculo veiculo) throws Exception {
         if (dao.buscarPorPlaca(veiculo.getPlaca()) == null) {
             throw new Exception("Erro: Veículo não encontrado para atualização.");
@@ -76,15 +86,23 @@ public class VeiculoService {
         dao.atualizar(veiculo);
     }
 
-    public void deletar(String placa) throws Exception {
-        dao.deletarPorPlaca(placa);
+    // --- NOVO MÉTODO: TROCAR STATUS ---
+    public String trocarStatus(String placa) throws Exception {
+        Veiculo v = dao.buscarPorPlaca(placa);
+        if (v == null) {
+            throw new Exception("Veículo não encontrado.");
+        }
+
+        // Inverte o valor (Se era True vira False, se era False vira True)
+        v.setDisponivel(!v.isDisponivel());
+        dao.atualizar(v);
+
+        // Retorna uma mensagem para a tela saber o que aconteceu
+        return v.isDisponivel() ? "Veículo agora está DISPONÍVEL!" : "Veículo marcado como VENDIDO!";
     }
 
-    public void alterarDisponibilidade(String placa, boolean status) throws Exception {
-        Veiculo v = dao.buscarPorPlaca(placa);
-        if (v != null) {
-            v.setDisponivel(status);
-            dao.atualizar(v);
-        }
+    // --- EXCLUSÃO (D) ---
+    public void deletar(String placa) throws Exception {
+        dao.deletarPorPlaca(placa);
     }
 }

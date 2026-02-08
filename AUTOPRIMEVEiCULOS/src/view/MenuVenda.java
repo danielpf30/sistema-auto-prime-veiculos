@@ -9,6 +9,7 @@ import model.Venda;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.border.TitledBorder;
 import java.awt.*;
 import java.time.format.DateTimeFormatter;
 import java.util.Set;
@@ -18,17 +19,15 @@ public class MenuVenda extends JFrame {
 
     private VendaController vendaController;
     private VeiculoController veiculoController;
-    // Controladores auxiliares para validar se CPF existe antes de tentar vender
     private ClienteController clienteController;
     private FuncionarioController funcionarioController;
 
     public MenuVenda() {
-        super("Ponto de Venda (PDV) - AUTO PRIME LTDA");
+        super("Vendas - AUTO PRIME LTDA");
 
         try {
             vendaController = new VendaController();
             veiculoController = new VeiculoController();
-            // Inicialize os outros controllers aqui se já existirem:
             clienteController = new ClienteController();
             funcionarioController = new FuncionarioController();
         } catch (Exception e) {
@@ -41,7 +40,7 @@ public class MenuVenda extends JFrame {
         setExtendedState(JFrame.MAXIMIZED_BOTH);
         setLocationRelativeTo(null);
 
-        // --- LAYOUT ---
+        // Layout Principal
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
 
@@ -50,14 +49,14 @@ public class MenuVenda extends JFrame {
         panelCentral.setBorder(new EmptyBorder(20, 40, 20, 40));
 
         // Títulos
-        JLabel titulo = new JLabel("CAIXA E VENDAS", SwingConstants.CENTER);
-        titulo.setFont(new Font("Arial", Font.BOLD, 28));
-        titulo.setForeground(new Color(34, 139, 34)); // Verde Escuro (Dinheiro)
+        JLabel titulo = new JLabel("GESTÃO DE VENDAS", SwingConstants.CENTER);
+        titulo.setFont(new Font("Arial", Font.BOLD, 24));
+        titulo.setForeground(new Color(0, 70, 140));
         titulo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel subtitulo = new JLabel("REGISTRO DE TRANSAÇÕES", SwingConstants.CENTER);
+        JLabel subtitulo = new JLabel("AUTO PRIME LTDA", SwingConstants.CENTER);
         subtitulo.setFont(new Font("Arial", Font.PLAIN, 14));
-        subtitulo.setForeground(Color.GRAY);
+        subtitulo.setForeground(new Color(102, 102, 102));
         subtitulo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         panelCentral.add(titulo);
@@ -65,138 +64,253 @@ public class MenuVenda extends JFrame {
         panelCentral.add(subtitulo);
         panelCentral.add(Box.createRigidArea(new Dimension(0, 40)));
 
-        // Botões Grandes
-        JButton btnNovaVenda = criarBotaoVerde("💰 REGISTRAR NOVA VENDA");
-        JButton btnRelatorio = criarBotaoAzul("📄 Relatório de Vendas");
-        JButton btnSair = criarBotaoVermelho("Fechar Caixa");
+        // Botões
+        JButton btnNovaVenda = criarBotaoAzul("Registrar Nova Venda");
+        JButton btnRelatorio = criarBotaoAzul("Relatório de Vendas");
+        JButton btnSair = criarBotaoVermelho("Fechar Janela");
 
+        // Adicionar botões ao painel com espaçamento
         panelCentral.add(btnNovaVenda);
-        panelCentral.add(Box.createRigidArea(new Dimension(0, 20)));
+        panelCentral.add(Box.createRigidArea(new Dimension(0, 15)));
         panelCentral.add(btnRelatorio);
-        panelCentral.add(Box.createRigidArea(new Dimension(0, 40)));
+        panelCentral.add(Box.createRigidArea(new Dimension(0, 30)));
         panelCentral.add(btnSair);
 
-        gbc.gridx = 0; gbc.gridy = 0;
-        gbc.weightx = 1.0; gbc.weighty = 1.0;
+        // Mensagem informativa
+        JLabel infoLabel = new JLabel("<html><center>Sistema de Gerenciamento de Vendas<br>Selecione uma operação</center></html>", SwingConstants.CENTER);
+        infoLabel.setFont(new Font("Arial", Font.PLAIN, 12));
+        infoLabel.setForeground(new Color(134, 142, 150));
+        infoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panelCentral.add(Box.createRigidArea(new Dimension(0, 20)));
+        panelCentral.add(infoLabel);
+
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.weightx = 1.0;
+        gbc.weighty = 1.0;
         gbc.fill = GridBagConstraints.CENTER;
+        gbc.anchor = GridBagConstraints.CENTER;
         add(panelCentral, gbc);
 
-        // --- AÇÕES ---
+        // Ações (Mantidas intactas)
         btnNovaVenda.addActionListener(e -> abrirTelaNovaVenda());
         btnRelatorio.addActionListener(e -> abrirRelatorio());
         btnSair.addActionListener(e -> dispose());
     }
 
-    // --- TELA DE CADASTRO DE VENDA ---
-    private void abrirTelaNovaVenda() {
-        JFrame frameVenda = new JFrame("Registrar Nova Venda");
-        frameVenda.setSize(600, 500);
-        frameVenda.setLayout(new BorderLayout());
-        frameVenda.setLocationRelativeTo(null);
+    // Métodos Visuais (padronizados)
+    private JButton criarBotaoAzul(String texto) {
+        JButton botao = new JButton(texto);
+        botao.setFont(new Font("Arial", Font.PLAIN, 14));
+        botao.setBackground(new Color(0, 100, 200));
+        botao.setForeground(Color.WHITE);
+        botao.setFocusPainted(false);
+        botao.setBorderPainted(true);
+        botao.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(0, 80, 180), 1),
+                BorderFactory.createEmptyBorder(10, 30, 10, 30)
+        ));
+        botao.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        botao.setAlignmentX(Component.CENTER_ALIGNMENT);
+        botao.setMaximumSize(new Dimension(250, 45));
 
-        JPanel p = new JPanel(new GridLayout(6, 2, 10, 10)); // Aumentei para caber avisos
-        p.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-
-        // 1. COMBOBOX DIRETO COM O OBJETO VEICULO
-        JComboBox<Veiculo> comboVeiculos = new JComboBox<>();
-
-        // Campo de Texto para Valor
-        JTextField txtValorFinal = new JTextField();
-
-        // 2. CARREGAR DADOS COM SEGURANÇA
-        try {
-            Set<Veiculo> disponiveis = veiculoController.listarDisponiveis();
-
-            // SE A LISTA ESTIVER VAZIA, AVISA O USUÁRIO
-            if (disponiveis == null || disponiveis.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Atenção: Não há veículos disponíveis para venda no estoque!");
-                return; // Nem abre a tela se não tiver carro
+        // Efeito hover
+        botao.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                botao.setBackground(new Color(0, 120, 220));
             }
-
-            // PREENCHE O COMBOBOX
-            for (Veiculo v : disponiveis) {
-                comboVeiculos.addItem(v); // O Java vai usar o toString() do Veiculo para exibir
-            }
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao buscar veículos: " + ex.getMessage());
-            return;
-        }
-
-        JTextField txtCpfCliente = new JTextField();
-        JTextField txtCpfVendedor = new JTextField();
-
-        // 3. AÇÃO: QUANDO SELECIONAR UM CARRO, ATUALIZA O PREÇO AUTOMATICAMENTE
-        comboVeiculos.addActionListener(e -> {
-            Veiculo v = (Veiculo) comboVeiculos.getSelectedItem();
-            if (v != null) {
-                // Preenche o campo de valor com o preço do carro
-                txtValorFinal.setText(String.valueOf(v.getPreco()));
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                botao.setBackground(new Color(0, 100, 200));
             }
         });
 
-        // Força a atualização do preço para o primeiro item da lista logo que abre
-        if (comboVeiculos.getItemCount() > 0) {
-            comboVeiculos.setSelectedIndex(0);
-        }
-
-        // Adiciona Campos na Tela
-        p.add(new JLabel("Selecione o Veículo:")); p.add(comboVeiculos);
-        p.add(new JLabel("CPF do Cliente:")); p.add(txtCpfCliente);
-        p.add(new JLabel("CPF do Vendedor:")); p.add(txtCpfVendedor);
-        p.add(new JLabel("Valor Final (R$):")); p.add(txtValorFinal);
-
-        JButton btnFinalizar = new JButton("CONFIRMAR VENDA 💰");
-        btnFinalizar.setBackground(new Color(34, 139, 34));
-        btnFinalizar.setForeground(Color.WHITE);
-        btnFinalizar.setFont(new Font("Arial", Font.BOLD, 14));
-
-        frameVenda.add(p, BorderLayout.CENTER);
-        frameVenda.add(btnFinalizar, BorderLayout.SOUTH);
-
-        // 4. AÇÃO DO BOTÃO SALVAR
-        btnFinalizar.addActionListener(e -> {
-            try {
-                Veiculo veiculoSelecionado = (Veiculo) comboVeiculos.getSelectedItem();
-
-                if (veiculoSelecionado == null) {
-                    throw new Exception("Selecione um veículo válido.");
-                }
-
-                if (txtValorFinal.getText().isEmpty()) {
-                    throw new Exception("O valor da venda é obrigatório.");
-                }
-
-                double valor = Double.parseDouble(txtValorFinal.getText().replace(",", "."));
-
-                // CHAMADA AO CONTROLLER
-                vendaController.registrarVenda(
-                        veiculoSelecionado.getPlaca(), // Pega a placa do objeto selecionado
-                        txtCpfCliente.getText(),
-                        txtCpfVendedor.getText(),
-                        valor
-                );
-
-                JOptionPane.showMessageDialog(frameVenda, "✅ Venda realizada com sucesso!\nVeículo: " + veiculoSelecionado.getModelo());
-                frameVenda.dispose(); // Fecha a janelinha de venda
-
-            } catch (NumberFormatException nf) {
-                JOptionPane.showMessageDialog(frameVenda, "Erro: O Valor deve ser um número válido.");
-            } catch (Exception ex) {
-                JOptionPane.showMessageDialog(frameVenda, "Erro ao vender: " + ex.getMessage());
-            }
-        });
-
-        frameVenda.setVisible(true);
+        return botao;
     }
 
-    // --- RELATÓRIO DE VENDAS ---
+    private JButton criarBotaoVermelho(String texto) {
+        JButton botao = new JButton(texto);
+        botao.setFont(new Font("Arial", Font.PLAIN, 14));
+        botao.setBackground(new Color(200, 50, 50));
+        botao.setForeground(Color.WHITE);
+        botao.setFocusPainted(false);
+        botao.setBorderPainted(true);
+        botao.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(180, 40, 40), 1),
+                BorderFactory.createEmptyBorder(10, 30, 10, 30)
+        ));
+        botao.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        botao.setAlignmentX(Component.CENTER_ALIGNMENT);
+        botao.setMaximumSize(new Dimension(250, 45));
+
+        // Efeito hover
+        botao.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                botao.setBackground(new Color(220, 60, 60));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                botao.setBackground(new Color(200, 50, 50));
+            }
+        });
+
+        return botao;
+    }
+
+    private void abrirTelaNovaVenda() {
+        try {
+            Set<Veiculo> disponiveis = veiculoController.listarDisponiveis();
+            if (disponiveis == null || disponiveis.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Atenção: Não há veículos disponíveis para venda no estoque!");
+                return;
+            }
+
+            JFrame frameVenda = new JFrame("Registrar Nova Venda");
+            frameVenda.setExtendedState(JFrame.MAXIMIZED_BOTH);
+            frameVenda.setLayout(new BorderLayout());
+            frameVenda.setLocationRelativeTo(null);
+
+            // Painel principal centralizado
+            JPanel panelPrincipal = new JPanel(new GridBagLayout());
+            GridBagConstraints gbc = new GridBagConstraints();
+            gbc.insets = new Insets(5, 10, 5, 10);
+
+            // Painel interno para os campos
+            JPanel panelCampos = new JPanel(new GridLayout(4, 2, 10, 10));
+            panelCampos.setBorder(BorderFactory.createTitledBorder(
+                    BorderFactory.createEmptyBorder(10, 10, 10, 10),
+                    "Informações da Venda",
+                    TitledBorder.CENTER,
+                    TitledBorder.TOP,
+                    new Font("Arial", Font.BOLD, 14),
+                    new Color(0, 70, 140)
+            ));
+
+            // Campos
+            JComboBox<Veiculo> comboVeiculos = new JComboBox<>();
+            for (Veiculo v : disponiveis) {
+                comboVeiculos.addItem(v);
+            }
+
+            JTextField txtCpfCliente = new JTextField();
+            JTextField txtCpfVendedor = new JTextField();
+            JTextField txtValorFinal = new JTextField();
+
+            // Atualizar valor automaticamente ao selecionar veículo
+            comboVeiculos.addActionListener(e -> {
+                Veiculo v = (Veiculo) comboVeiculos.getSelectedItem();
+                if (v != null) {
+                    txtValorFinal.setText(String.format("%.2f", v.getPreco()));
+                }
+            });
+
+            // Configurar campos para serem MENORES
+            Dimension tamanhoCampo = new Dimension(180, 25);
+            comboVeiculos.setPreferredSize(tamanhoCampo);
+            txtCpfCliente.setPreferredSize(tamanhoCampo);
+            txtCpfVendedor.setPreferredSize(tamanhoCampo);
+            txtValorFinal.setPreferredSize(tamanhoCampo);
+
+            // Fontes menores
+            Font fonteCampo = new Font("Arial", Font.PLAIN, 12);
+            comboVeiculos.setFont(fonteCampo);
+            txtCpfCliente.setFont(fonteCampo);
+            txtCpfVendedor.setFont(fonteCampo);
+            txtValorFinal.setFont(fonteCampo);
+
+            // Labels menores
+            Font fonteLabel = new Font("Arial", Font.PLAIN, 12);
+
+            // Adicionar ao painel
+            panelCampos.add(new JLabel("Veículo:") {{ setFont(fonteLabel); setHorizontalAlignment(SwingConstants.RIGHT); }});
+            panelCampos.add(comboVeiculos);
+            panelCampos.add(new JLabel("CPF do Cliente:") {{ setFont(fonteLabel); setHorizontalAlignment(SwingConstants.RIGHT); }});
+            panelCampos.add(txtCpfCliente);
+            panelCampos.add(new JLabel("CPF do Vendedor:") {{ setFont(fonteLabel); setHorizontalAlignment(SwingConstants.RIGHT); }});
+            panelCampos.add(txtCpfVendedor);
+            panelCampos.add(new JLabel("Valor Final (R$):") {{ setFont(fonteLabel); setHorizontalAlignment(SwingConstants.RIGHT); }});
+            panelCampos.add(txtValorFinal);
+
+            // Painel de botões
+            JPanel panelBotoes = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
+
+            JButton btnFinalizar = new JButton("Confirmar");
+            btnFinalizar.setPreferredSize(new Dimension(90, 30));
+            btnFinalizar.setFont(new Font("Arial", Font.PLAIN, 12));
+            btnFinalizar.setBackground(new Color(0, 100, 200));
+            btnFinalizar.setForeground(Color.WHITE);
+            btnFinalizar.setFocusPainted(false);
+
+            JButton btnCancelar = new JButton("Cancelar");
+            btnCancelar.setPreferredSize(new Dimension(90, 30));
+            btnCancelar.setFont(new Font("Arial", Font.PLAIN, 12));
+            btnCancelar.setBackground(new Color(108, 117, 125));
+            btnCancelar.setForeground(Color.WHITE);
+            btnCancelar.setFocusPainted(false);
+
+            panelBotoes.add(btnFinalizar);
+            panelBotoes.add(btnCancelar);
+
+            // Adicionar ao painel principal
+            gbc.gridx = 0;
+            gbc.gridy = 0;
+            gbc.anchor = GridBagConstraints.CENTER;
+            panelPrincipal.add(panelCampos, gbc);
+
+            gbc.gridy = 1;
+            panelPrincipal.add(panelBotoes, gbc);
+
+            frameVenda.add(panelPrincipal, BorderLayout.CENTER);
+
+            // --- AÇÕES (LÓGICA MANTIDA INTACTA) ---
+            btnFinalizar.addActionListener(e -> {
+                try {
+                    Veiculo veiculoSelecionado = (Veiculo) comboVeiculos.getSelectedItem();
+                    if (veiculoSelecionado == null) {
+                        throw new Exception("Selecione um veículo válido.");
+                    }
+                    if (txtValorFinal.getText().isEmpty()) {
+                        throw new Exception("O valor da venda é obrigatório.");
+                    }
+
+                    double valor = Double.parseDouble(txtValorFinal.getText().replace(",", "."));
+
+                    vendaController.registrarVenda(
+                            veiculoSelecionado.getPlaca(),
+                            txtCpfCliente.getText(),
+                            txtCpfVendedor.getText(),
+                            valor
+                    );
+
+                    JOptionPane.showMessageDialog(frameVenda, "✅ Venda realizada com sucesso!");
+                    frameVenda.dispose();
+
+                } catch (NumberFormatException nf) {
+                    JOptionPane.showMessageDialog(frameVenda, "Erro: O Valor deve ser um número válido.");
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(frameVenda, "Erro ao vender: " + ex.getMessage());
+                }
+            });
+
+            btnCancelar.addActionListener(e -> frameVenda.dispose());
+            frameVenda.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
+            // Preencher valor inicial
+            if (comboVeiculos.getItemCount() > 0) {
+                comboVeiculos.setSelectedIndex(0);
+            }
+
+            frameVenda.setVisible(true);
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(null, "Erro ao buscar veículos: " + ex.getMessage());
+        }
+    }
+
+
     private void abrirRelatorio() {
         try {
             Set<Venda> vendas = vendaController.listarVendas();
 
-            // Cabeçalho da Tabela
             String[] colunas = {"Data", "Veículo", "Placa", "Cliente", "Vendedor", "Valor (R$)"};
-            // Modelo da Tabela
             Vector<String> headers = new Vector<>();
             for(String c : colunas) headers.add(c);
 
@@ -207,12 +321,12 @@ public class MenuVenda extends JFrame {
 
             for (Venda v : vendas) {
                 Vector<String> linha = new Vector<>();
-                linha.add(v.dataVenda().format(fmt)); // Ajuste se seu getter for getDataVenda()
+                linha.add(v.dataVenda().format(fmt));
                 linha.add(v.getVeiculo().getModelo());
                 linha.add(v.getVeiculo().getPlaca());
                 linha.add(v.getCliente().getNome());
                 linha.add(v.getFuncionario().getNome());
-                linha.add(String.format("%.2f", v.getValor())); // Ajuste se for getValorFinal()
+                linha.add(String.format("%.2f", v.getValor()));
 
                 dados.add(linha);
                 totalCaixa += v.getValor();
@@ -221,12 +335,12 @@ public class MenuVenda extends JFrame {
             JTable tabela = new JTable(dados, headers);
             JScrollPane scroll = new JScrollPane(tabela);
 
-            JFrame frameRel = new JFrame("Relatório Financeiro");
-            frameRel.setSize(800, 600);
+            JFrame frameRel = new JFrame("Relatório de Vendas");
+            frameRel.setExtendedState(JFrame.MAXIMIZED_BOTH);
             frameRel.setLayout(new BorderLayout());
 
-            JLabel lblTotal = new JLabel("  TOTAL VENDIDO: R$ " + String.format("%.2f", totalCaixa));
-            lblTotal.setFont(new Font("Arial", Font.BOLD, 18));
+            JLabel lblTotal = new JLabel("TOTAL VENDIDO: R$ " + String.format("%.2f", totalCaixa));
+            lblTotal.setFont(new Font("Arial", Font.BOLD, 16));
             lblTotal.setForeground(new Color(0, 100, 0));
             lblTotal.setBorder(new EmptyBorder(10, 10, 10, 10));
 
@@ -236,51 +350,7 @@ public class MenuVenda extends JFrame {
             frameRel.setVisible(true);
 
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao buscar veículos: " + ex.getMessage());
-            return;
-        }
-    }
-
-    // --- MÉTODOS VISUAIS ---
-    private JButton criarBotaoVerde(String texto) {
-        JButton btn = new JButton(texto);
-        estilizarBotao(btn, new Color(34, 139, 34));
-        btn.setPreferredSize(new Dimension(300, 60)); // Botão maior
-        return btn;
-    }
-
-    private JButton criarBotaoAzul(String texto) {
-        JButton btn = new JButton(texto);
-        estilizarBotao(btn, new Color(0, 100, 200));
-        return btn;
-    }
-
-    private JButton criarBotaoVermelho(String texto) {
-        JButton btn = new JButton(texto);
-        estilizarBotao(btn, new Color(200, 50, 50));
-        return btn;
-    }
-
-    private void estilizarBotao(JButton btn, Color cor) {
-        btn.setFont(new Font("Arial", Font.BOLD, 14));
-        btn.setBackground(cor);
-        btn.setForeground(Color.WHITE);
-        btn.setFocusPainted(false);
-        btn.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btn.setMaximumSize(new Dimension(300, 50));
-        btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
-    }
-
-    // --- CLASSE AUXILIAR PARA O COMBOBOX ---
-    // Serve para guardar o objeto Veiculo mas mostrar apenas o Nome na lista
-    private class VeiculoItem {
-        Veiculo veiculo;
-        public VeiculoItem(Veiculo v) { this.veiculo = v; }
-
-        @Override
-        public String toString() {
-            // O que vai aparecer escrito na lista
-            return veiculo.getModelo() + " - " + veiculo.getPlaca() + " (R$ " + veiculo.getPreco() + ")";
+            JOptionPane.showMessageDialog(null, "Erro ao buscar vendas: " + ex.getMessage());
         }
     }
 }

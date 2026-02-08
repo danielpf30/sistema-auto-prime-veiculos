@@ -11,10 +11,8 @@ import model.Cliente;
 
 public class MenuCliente extends JFrame {
 
-    // 1. Agora o controller pertence ao Objeto, não é mais static
     private ClienteController controller;
 
-    // 2. CONSTRUTOR (Aqui é onde a mágica acontece quando dão 'new MenuCliente()')
     public MenuCliente() {
         super("Gestão de Clientes - AUTO PRIME LTDA");
 
@@ -29,12 +27,11 @@ public class MenuCliente extends JFrame {
         }
 
         // Configurações da Janela
-        // IMPORTANTE: DISPOSE fecha só essa janela e volta pro Menu Principal
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setExtendedState(JFrame.MAXIMIZED_BOTH); // Abre maximizada
-        setLocationRelativeTo(null); // Centraliza na tela
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
+        setLocationRelativeTo(null);
 
-        // Usar GridBagLayout para centralização perfeita
+
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
 
@@ -43,13 +40,13 @@ public class MenuCliente extends JFrame {
         panelCentral.setLayout(new BoxLayout(panelCentral, BoxLayout.Y_AXIS));
         panelCentral.setBorder(new EmptyBorder(20, 40, 20, 40));
 
-        // Título da seção
+
         JLabel titulo = new JLabel("GESTÃO DE CLIENTES", SwingConstants.CENTER);
         titulo.setFont(new Font("Arial", Font.BOLD, 24));
         titulo.setForeground(new Color(0, 70, 140));
         titulo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        // Sub-título
+
         JLabel subtitulo = new JLabel("AUTO PRIME LTDA", SwingConstants.CENTER);
         subtitulo.setFont(new Font("Arial", Font.PLAIN, 14));
         subtitulo.setForeground(new Color(102, 102, 102));
@@ -106,7 +103,7 @@ public class MenuCliente extends JFrame {
         btnSair.addActionListener(e -> dispose());
     }
 
-    // Método auxiliar para criar botões azuis (padrão)
+    // criar botões azuis (padrão)
     private JButton criarBotaoAzul(String texto) {
         JButton botao = new JButton(texto);
         botao.setFont(new Font("Arial", Font.PLAIN, 14));
@@ -135,7 +132,7 @@ public class MenuCliente extends JFrame {
         return botao;
     }
 
-    // Método auxiliar para criar botão vermelho (sair)
+    //  criar botão vermelho (sair)
     private JButton criarBotaoVermelho(String texto) {
         JButton botao = new JButton(texto);
         botao.setFont(new Font("Arial", Font.PLAIN, 14));
@@ -164,9 +161,8 @@ public class MenuCliente extends JFrame {
         return botao;
     }
 
-    // --- MÉTODOS DE AÇÃO ---
 
-    // MÉTODO ADICIONAR CLIENTE COM CAMPOS MENORES E BOTÃO CANCELAR
+
     private void adicionarCliente() {
         JFrame addFrame = new JFrame("Adicionar Cliente");
         addFrame.setExtendedState(JFrame.MAXIMIZED_BOTH); // Abre maximizada

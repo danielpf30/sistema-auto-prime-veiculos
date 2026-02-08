@@ -49,7 +49,7 @@ public class VendaDAO extends GenericDAO<Venda> {
         List<Venda> lista = new ArrayList<>();
 
         for (Venda v : getObjetos()) {
-            LocalDate dataVenda = v.getDataVenda();
+            LocalDate dataVenda = LocalDate.from(LocalDateTime.from(v.dataVenda()));
             if (dataVenda.equals(dataBusca)) {
                 lista.add(v);
             }

@@ -14,7 +14,7 @@ public class MenuVeiculo extends JFrame {
     private VeiculoController controller;
 
     public MenuVeiculo() {
-        super("Gestão de Frota - AUTO PRIME LTDA");
+        super("Gestão de Veículos - AUTO PRIME LTDA");
 
         try {
             controller = new VeiculoController();
@@ -54,7 +54,7 @@ public class MenuVeiculo extends JFrame {
 
         // Botões (Seguindo o padrão azul/vermelho que você enviou)
         JButton btnAdicionar = criarBotaoAzul("Cadastrar Veículo");
-        JButton btnListar = criarBotaoAzul("Ver Frota Completa");
+        JButton btnListar = criarBotaoAzul("Ver todos os Veículos");
         JButton btnBuscar = criarBotaoAzul("Buscar por Placa");
         JButton btnAtualizar = criarBotaoAzul("Editar Veículo");
         JButton btnRemover = criarBotaoAzul("Remover da Frota");
@@ -150,7 +150,7 @@ public class MenuVeiculo extends JFrame {
             try {
                 int ano = Integer.parseInt(txtAno.getText());
                 controller.cadastrar(txtPlaca.getText(), txtModelo.getText(), txtMarca.getText(), (String)comboCategoria.getSelectedItem(), ano);
-                JOptionPane.showMessageDialog(addFrame, "Veículo cadastrado e disponível para locação!");
+                JOptionPane.showMessageDialog(addFrame, "Veículo cadastrado e disponível!");
                 addFrame.dispose();
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(addFrame, "Erro: Verifique os dados. " + ex.getMessage());
@@ -169,17 +169,17 @@ public class MenuVeiculo extends JFrame {
             area.setFont(new Font("Monospaced", Font.PLAIN, 14));
 
             if (lista.isEmpty()) {
-                area.setText("\n  Frota vazia.");
+                area.setText("\n  Sem nenhum veículo.");
             } else {
                 for (Veiculo v : lista) {
-                    String status = v.isDisponivel() ? "[DISPONÍVEL]" : "[ALUGADO]";
+                    String status = v.isDisponivel() ? "[DISPONÍVEL]" : "[Indisponível]";
                     area.append(String.format(" %s | %s %s (%d)\n", v.getPlaca(), v.getMarca(), v.getModelo(), v.getAno()));
                     area.append(String.format(" PREÇO: R$ %.2f | STATUS: %s\n", v.getPreco(), status));
                     area.append(" --------------------------------------------------\n");
                 }
             }
 
-            JFrame listFrame = new JFrame("Frota Completa");
+            JFrame listFrame = new JFrame("Veículos: ");
             listFrame.setExtendedState(JFrame.MAXIMIZED_BOTH);
             listFrame.add(new JScrollPane(area));
             listFrame.setLocationRelativeTo(null);
@@ -196,9 +196,9 @@ public class MenuVeiculo extends JFrame {
         try {
             Veiculo v = controller.buscarPorPlaca(placa);
             if (v != null) {
-                String status = v.isDisponivel() ? "Disponível" : "Alugado";
+                String status = v.isDisponivel() ? "Disponível" : "Indisponível";
                 String msg = "Placa: " + v.getPlaca() + "\nVeículo: " + v.getMarca() + " " + v.getModelo() +
-                        "\nAno: " + v.getAno() + "\nPreço Diária: R$ " + v.getPreco() + "\nStatus: " + status;
+                        "\nAno: " + v.getAno() + "\nPreço: R$ " + v.getPreco() + "\nStatus: " + status;
                 JOptionPane.showMessageDialog(null, msg);
             } else {
                 JOptionPane.showMessageDialog(null, "Veículo com placa " + placa + " não encontrado.");
@@ -229,7 +229,7 @@ public class MenuVeiculo extends JFrame {
             JTextField txtMarca = new JTextField(v.getMarca());
             JTextField txtAno = new JTextField(String.valueOf(v.getAno()));
             JComboBox<String> comboCat = new JComboBox<>(controller.getListaCategorias());
-            JCheckBox checkDisp = new JCheckBox("Disponível para locação", v.isDisponivel());
+            JCheckBox checkDisp = new JCheckBox("Disponível", v.isDisponivel());
 
             JPanel p = new JPanel(new GridLayout(5, 2, 10, 10));
             p.add(new JLabel("Modelo:")); p.add(txtModelo);
@@ -266,7 +266,7 @@ public class MenuVeiculo extends JFrame {
     }
 
     private void removerVeiculo() {
-        String placa = JOptionPane.showInputDialog("Placa para remover da frota:");
+        String placa = JOptionPane.showInputDialog("Placa para remover veículo:");
         if (placa == null || placa.isEmpty()) return;
 
         int confirm = JOptionPane.showConfirmDialog(null, "Deseja realmente excluir o veículo " + placa + "?", "Confirmar", JOptionPane.YES_NO_OPTION);

@@ -2,7 +2,7 @@ package model;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.UUID;
@@ -14,13 +14,13 @@ public class Venda implements Serializable {
     private String id;
     private double valor;
     private Veiculo veiculo;
-    private LocalDate dataVenda;
+    private LocalDateTime dataVenda;
     private Funcionario funcionario;
     private Cliente cliente;
 
-    public Venda(double valor,Veiculo veiculo, Funcionario funcionario, Cliente cliente) {
+    public Venda(double valor,LocalDateTime dataVenda,Veiculo veiculo, Funcionario funcionario, Cliente cliente) {
         this.id = UUID.randomUUID().toString();
-        this.dataVenda = LocalDate.now();
+        this.dataVenda = LocalDateTime.now();
         setValor(valor);
         setVeiculo(veiculo);
         setFuncionario(funcionario);
@@ -46,11 +46,11 @@ public class Venda implements Serializable {
         this.valor = valor;
     }
 
-    public LocalDate getDataVenda() {
+    public LocalDateTime dataVenda() {
         return dataVenda;
     }
 
-    public void setDataVenda(LocalDate dataVenda) {
+    public void setDataVenda(LocalDateTime dataVenda) {
         if (dataVenda == null) {
             throw new IllegalArgumentException("Erro: A data da venda é obrigatória.");
         }

@@ -164,7 +164,13 @@ public class InterfaceGrafica extends JFrame {
         });
 
         btnVeiculos.addActionListener(e -> {
-            JOptionPane.showMessageDialog(null, "Módulo Veículo em construção!");
+            MenuVeiculo tela = new MenuVeiculo();
+            tela.setVisible(true);
+        });
+
+        btnVendas.addActionListener(e -> {
+            MenuVenda tela = new MenuVenda();
+            tela.setVisible(true);
         });
 
         btnSair.addActionListener(e -> System.exit(0));

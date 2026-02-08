@@ -14,15 +14,17 @@ public class Veiculo implements Serializable {
     private String modelo;
     private double preco;
     private String placa;
+    private String cor;
     private boolean disponivel;
 
-    public Veiculo(String marca, String modelo,double preco, int ano , String placa){
+    public Veiculo(String placa, String marca,String modelo, int ano, double preco, String cor, boolean disponivel) {
         setPlaca(placa);
         setMarca(marca);
         setModelo(modelo);
         setAno(ano);
         setPreco(preco);
-        this.disponivel = true;
+        setCor(cor);
+        setDisponivel(disponivel);
     }
 
     public int getAno() {
@@ -76,6 +78,14 @@ public class Veiculo implements Serializable {
             throw new IllegalArgumentException("Erro: A placa é obrigatória.");
         }
         this.placa = placa.toUpperCase();
+    }
+
+    public String getCor() { return cor; }
+
+    public void setCor(String cor) {
+        if (cor == null || cor.trim().isEmpty()) {
+            throw new IllegalArgumentException("Erro: Informe a cor do carro");
+        }
     }
 
     public boolean isDisponivel() {

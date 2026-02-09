@@ -13,7 +13,7 @@ public class ClienteController {
     }
 
     public void cadastrar(String cpf, String nome, String telefone, String email) throws Exception {
-        // 1. Cria o objeto (Se tiver validação no Construtor/Set, estoura aqui)
+        // Cria o objeto (Se tiver validação no Construtor/Set, estoura aqui)
         Cliente novoCliente = new Cliente(cpf, nome, telefone, email);
         service.salvar(novoCliente);
     }

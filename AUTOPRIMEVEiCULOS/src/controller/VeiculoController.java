@@ -12,8 +12,6 @@ public class VeiculoController {
         this.service = new VeiculoService();
     }
 
-    // O ERRO GERALMENTE DÁ AQUI:
-    // Confira se tem EXATAMENTE esses 6 parâmetros nesta ordem
     public void cadastrar(String placa, String modelo, String marca, int ano, double preco, String cor) throws Exception {
         service.cadastrar(placa, modelo, marca, ano, preco, cor);
     }

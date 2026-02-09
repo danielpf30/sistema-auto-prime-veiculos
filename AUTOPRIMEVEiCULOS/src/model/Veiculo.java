@@ -17,14 +17,14 @@ public class Veiculo implements Serializable {
     private String cor;
     private boolean disponivel;
 
-    public Veiculo(String placa, String marca,String modelo, int ano, double preco, String cor, boolean disponivel) {
+    public Veiculo(String placa, String marca, String modelo, int ano, double preco, String cor) {
         setPlaca(placa);
         setMarca(marca);
         setModelo(modelo);
         setAno(ano);
         setPreco(preco);
-        setCor(cor);
-        setDisponivel(disponivel);
+        this.cor = cor;
+        setDisponivel(true);
     }
 
     public int getAno() {

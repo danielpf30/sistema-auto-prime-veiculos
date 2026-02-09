@@ -12,12 +12,10 @@ public class FuncionarioController {
         this.service = new FuncionarioService();
     }
 
-    // Método que a Tela chama quando clica em "Salvar"
     public void cadastrar(String cpf, String nome, String cargo, String telefone, String email, String senha) throws Exception {
         service.cadastrar(cpf, nome, cargo, telefone, email, senha);
     }
 
-    // Método que a Tela chama quando clica em "Atualizar"
     public void atualizar(Funcionario funcionario) throws Exception {
         service.atualizar(funcionario);
     }

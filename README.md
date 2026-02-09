@@ -42,7 +42,7 @@ O projeto foi construído seguindo rigorosamente o padrão arquitetural **MVC (M
 
 ---
 
-## 💾 Persistência de Dados (Data Storage)
+##  Persistência de Dados (Data Storage)
 
 O sistema utiliza persistência local baseada em **Serialização de Objetos Java (`java.io.Serializable`)**.
 
@@ -102,7 +102,7 @@ src/
 
 1. Clone o repositório:
    ```bash
-   git clone [https://github.com/SEU-USUARIO/nome-do-repo.git](https://github.com/SEU-USUARIO/nome-do-repo.git)
+   git clone [https://github.com/POO-ADS-IFPB-CZ/projeto-final-auto-prime-veiculos-ltda.git]
 
 2. Importe o projeto na sua IDE favorita.
 

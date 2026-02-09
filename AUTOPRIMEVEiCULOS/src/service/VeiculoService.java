@@ -17,10 +17,10 @@ public class VeiculoService {
         }
     }
 
-    // --- CADASTRO (C) ---
+    // CADASTRO
     public void cadastrar(String placa, String modelo, String marca, int ano, double preco, String cor) throws Exception {
 
-        // 1. Validações de Negócio
+        // Validações de Negócio
         if (preco <= 0) {
             throw new Exception("Erro: O preço do veículo deve ser maior que zero.");
         }
@@ -29,7 +29,7 @@ public class VeiculoService {
             throw new Exception("Erro: Ano do veículo inválido.");
         }
 
-        // 2. Criação do Objeto
+        // Criação do Objeto
         boolean disponivel = true;
         Veiculo novoVeiculo = new Veiculo(
                 placa,
@@ -37,14 +37,13 @@ public class VeiculoService {
                 modelo,
                 ano,
                 preco,
-                cor,
-                disponivel
+                cor
         );
 
         // Garante que nasce disponível
         novoVeiculo.setDisponivel(true);
 
-        // 3. Verifica Duplicidade
+        //  Verifica Duplicidade
         if (dao.buscarPorPlaca(novoVeiculo.getPlaca()) != null) {
             throw new Exception("Erro: Já existe um veículo com esta placa.");
         }
@@ -52,7 +51,7 @@ public class VeiculoService {
         dao.salvar(novoVeiculo);
     }
 
-    // --- LEITURA (R) ---
+    //  LEITURA
 
     public Set<Veiculo> listarTodos() throws Exception {
         return dao.getObjetos();
@@ -78,7 +77,7 @@ public class VeiculoService {
         return dao.buscarPorPlaca(placa.toUpperCase());
     }
 
-    // --- ATUALIZAÇÃO (U) ---
+    // ATUALIZAÇÃO
     public void atualizar(Veiculo veiculo) throws Exception {
         if (dao.buscarPorPlaca(veiculo.getPlaca()) == null) {
             throw new Exception("Erro: Veículo não encontrado para atualização.");
@@ -86,7 +85,7 @@ public class VeiculoService {
         dao.atualizar(veiculo);
     }
 
-    // --- NOVO MÉTODO: TROCAR STATUS ---
+    //  MÉTODO: TROCAR STATUS
     public String trocarStatus(String placa) throws Exception {
         Veiculo v = dao.buscarPorPlaca(placa);
         if (v == null) {
@@ -101,7 +100,7 @@ public class VeiculoService {
         return v.isDisponivel() ? "Veículo agora está DISPONÍVEL!" : "Veículo marcado como VENDIDO!";
     }
 
-    // --- EXCLUSÃO (D) ---
+    // EXCLUSÃO
     public void deletar(String placa) throws Exception {
         dao.deletarPorPlaca(placa);
     }

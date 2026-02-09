@@ -11,7 +11,6 @@ public class ClienteDAO extends GenericDAO<Cliente> {
         super("clientes.bin");
     }
 
-    // Método para buscar cliente por CPF
     public Cliente buscarPorCpf(String cpf) throws IOException, ClassNotFoundException {
         Set<Cliente> clientes = getObjetos();
         for (Cliente cliente : clientes) {
@@ -19,10 +18,9 @@ public class ClienteDAO extends GenericDAO<Cliente> {
                 return cliente;
             }
         }
-        return null; // Retorna null se o cliente não for encontrado
+        return null;
     }
 
-    // Método para buscar cliente por email
     public Cliente buscarPorEmail(String email) throws IOException, ClassNotFoundException {
         Set<Cliente> clientes = getObjetos();
         for (Cliente cliente : clientes) {
@@ -30,10 +28,9 @@ public class ClienteDAO extends GenericDAO<Cliente> {
                 return cliente;
             }
         }
-        return null; // Retorna null se o cliente não for encontrado
+        return null;
     }
 
-    // Método para deletar cliente por CPF
     public boolean deletarPorCpf(String cpf) throws IOException, ClassNotFoundException {
         Cliente clienteEncontrado = buscarPorCpf(cpf);
         if (clienteEncontrado != null) {

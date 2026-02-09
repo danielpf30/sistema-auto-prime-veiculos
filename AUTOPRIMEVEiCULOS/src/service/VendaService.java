@@ -30,10 +30,8 @@ public class VendaService {
         }
     }
 
-    // --- MÉTODO PRINCIPAL: REALIZAR A VENDA ---
     public void registrarVenda(String placa, String cpfCliente, String cpfVendedor, double valorNegociado) throws Exception {
 
-        // 1. BUSCAR E VALIDAR O VEÍCULO 🚗
         if (placa == null || placa.isEmpty()) throw new Exception("A placa do veículo é obrigatória.");
 
         Veiculo veiculo = veiculoDAO.buscarPorPlaca(placa);
@@ -41,12 +39,11 @@ public class VendaService {
             throw new Exception("Veículo não encontrado no estoque.");
         }
 
-        // Regra de Ouro: Só vende se estiver disponível!
+        // Só vende se estiver disponível!
         if (!veiculo.isDisponivel()) {
             throw new Exception("ERRO CRÍTICO: Este veículo já consta como VENDIDO.");
         }
 
-        // 2. BUSCAR E VALIDAR O CLIENTE 👤
         if (cpfCliente == null || cpfCliente.isEmpty()) throw new Exception("O CPF do cliente é obrigatório.");
 
         Cliente cliente = clienteDAO.buscarPorCpf(cpfCliente);
@@ -54,7 +51,6 @@ public class VendaService {
             throw new Exception("Cliente não cadastrado. Cadastre o cliente antes de vender.");
         }
 
-        // 3. BUSCAR E VALIDAR O VENDEDOR 💼
         if (cpfVendedor == null || cpfVendedor.isEmpty()) throw new Exception("O CPF do vendedor é obrigatório.");
 
         Funcionario vendedor = funcionarioDAO.buscarPorCpf(cpfVendedor);
@@ -62,9 +58,7 @@ public class VendaService {
             throw new Exception("Vendedor não encontrado.");
         }
 
-        // 4. CRIAR O OBJETO VENDA 📝
-        // O construtor pede: (valor, data, veiculo, funcionario, cliente)
-        // Nota: Passamos LocalDateTime.now() apenas para preencher o argumento,
+        // Passamos LocalDateTime.now() apenas para preencher o argumento,
         // pois sua classe Venda já gera a data atual internamente.
         Venda novaVenda = new Venda(
                 valorNegociado,
@@ -74,16 +68,11 @@ public class VendaService {
                 cliente
         );
 
-        // 5. SALVAR NO BANCO
         vendaDAO.salvar(novaVenda);
 
-        // 6. ATUALIZAR O ESTOQUE (BAIXA NO VEÍCULO) 📉
-        // Isso é crucial: O carro deixa de estar disponível imediatamente.
         veiculo.setDisponivel(false);
         veiculoDAO.atualizar(veiculo);
     }
-
-    // --- LISTAGEM E RELATÓRIOS ---
 
     public Set<Venda> listarVendas() throws Exception {
         return vendaDAO.getObjetos();

@@ -40,4 +40,5 @@ public class VeiculoController {
     public String trocarStatus(String placa) throws Exception {
         return service.trocarStatus(placa);
     }
+
 }

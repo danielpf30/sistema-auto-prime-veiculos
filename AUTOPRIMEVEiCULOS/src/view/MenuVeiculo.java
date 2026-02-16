@@ -420,6 +420,8 @@ public class MenuVeiculo extends JFrame {
             JTextField txtAno = new JTextField(String.valueOf(v.getAno()));
             JTextField txtPreco = new JTextField(String.valueOf(v.getPreco()));
             JTextField txtCor = new JTextField(v.getCor());
+            System.out.println(txtPreco.getText());
+            System.out.println(txtCor.getText());
 
             // Configurar campos para serem MENORES
             Dimension tamanhoCampo = new Dimension(180, 25);
@@ -496,6 +498,7 @@ public class MenuVeiculo extends JFrame {
                     v.setPreco(Double.parseDouble(txtPreco.getText().replace(",", ".")));
                     v.setCor(txtCor.getText());
 
+                    System.out.println(v);
                     veiculoController.atualizar(v);
                     JOptionPane.showMessageDialog(editFrame, "Dados atualizados com sucesso!");
                     editFrame.dispose();
